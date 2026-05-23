@@ -1,1 +1,167 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617; /* slate-950 */
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* slate-800 */
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #334155; /* slate-700 */
+}
+
+/* Base custom classes */
+body {
+  font-family: var(--font-sans);
+  background-color: #020617;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Cosmic background animation */
+.bg-cosmic {
+  position: relative;
+  background-image: radial-gradient(circle at 50% 50%, #0c1530 0%, #020617 100%);
+}
+
+.bg-cosmic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+    radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px);
+  background-size: 550px 550px, 350px 350px, 250px 250px;
+  background-position: 0 0, 40px 60px, 130px 270px;
+  opacity: 0.15;
+  animation: cosmic-drift 120s linear infinite;
+}
+
+@keyframes cosmic-drift {
+  0% {
+    background-position: 0 0, 40px 60px, 130px 270px;
+  }
+  100% {
+    background-position: 550px 550px, 390px 410px, 380px 820px;
+  }
+}
+
+/* Element color classes & glows */
+.element-physical {
+  --element-color: #94a3b8;
+  --element-glow: rgba(148, 163, 184, 0.15);
+  --element-bg: rgba(148, 163, 184, 0.05);
+}
+.element-fire {
+  --element-color: #f97316;
+  --element-glow: rgba(249, 115, 22, 0.15);
+  --element-bg: rgba(249, 115, 22, 0.05);
+}
+.element-ice {
+  --element-color: #38bdf8;
+  --element-glow: rgba(56, 189, 248, 0.15);
+  --element-bg: rgba(56, 189, 248, 0.05);
+}
+.element-lightning {
+  --element-color: #a855f7;
+  --element-glow: rgba(168, 85, 247, 0.15);
+  --element-bg: rgba(168, 85, 247, 0.05);
+}
+.element-wind {
+  --element-color: #10b981;
+  --element-glow: rgba(16, 185, 129, 0.15);
+  --element-bg: rgba(16, 185, 129, 0.05);
+}
+.element-quantum {
+  --element-color: #6366f1;
+  --element-glow: rgba(99, 102, 241, 0.15);
+  --element-bg: rgba(99, 102, 241, 0.05);
+}
+.element-imaginary {
+  --element-color: #eab308;
+  --element-glow: rgba(234, 179, 8, 0.15);
+  --element-bg: rgba(234, 179, 8, 0.05);
+}
+
+.element-glow-card {
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.element-glow-card:hover {
+  border-color: var(--element-color);
+  box-shadow: 0 0 15px var(--element-glow);
+  transform: translateY(-4px);
+}
+
+/* Glassmorphism panel */
+.panel-glass {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Text glow */
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* Animations */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+  }
+  50% {
+    opacity: .85;
+    box-shadow: 0 0 25px rgba(245, 158, 11, 0.45);
+  }
+}
+
+.glow-amber-hover:hover {
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.4);
+}
